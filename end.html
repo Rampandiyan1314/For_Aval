@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forever ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #ffe6ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Petals ABOVE everything */
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    z-index: 999;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Main container */
+.container {
+    text-align: center;
+    width: 45%;
+    z-index: 10;
+}
+
+/* Title Box */
+.title-box {
+    background: white;
+    border: 6px solid #ffccd5;
+    border-radius: 200px;
+    padding: 18px 30px;
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.08);
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 900;
+    font-style: italic;
+    text-decoration: underline;
+    line-height: 1.6;
+}
+
+/* Elegant Names */
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #fffafa;
+    margin-bottom: 15px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Glow animation */
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ff99ac; }
+    to { text-shadow: 0 0 25px #ff4b5c; }
+}
+
+/* Message Box */
+.message-box {
+    background: white;
+    border-radius: 100px;
+    padding: 15px;
+    box-shadow: 0px 9px 22px rgba(0,0,0,0.08);
+}
+
+.message {
+    font-size: 20px;
+    line-height: 1.8;
+    white-space: pre-line; /* PRESERVE LINE BREAKS */
+}
+
+/* Back button */
+.back {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #ff4b5c;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 1000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title-box">
+<div class="title">
+"Not The End, Just The Beginning —  
+To Stay Forever With You." ❤️
+</div>
+</div>
+
+<div class="names" id="typedNames"></div>
+
+<div class="message-box">
+<div class="message" id="typedMessage"></div>
+</div>
+
+</div>
+
+<button class="back" onclick="history.back()">Back</button>
+
+<script>
+// Typing effect without blinking cursor
+function typeEffect(element, text, speed, callback) {
+    let i = 0;
+    element.innerHTML = "";
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        } else if (callback) {
+            callback();
+        }
+    }
+    typing();
+}
+
+// Names typing
+const namesText = "Ramkumar ❤️ Harini";
+typeEffect(document.getElementById("typedNames"), namesText, 80, () => {
+    typeEffect(document.getElementById("typedMessage"), messageText, 35);
+});
+
+// Message text EXACT FORMAT PRESERVED
+const messageText = `Hey love, 💞
+I know this may not be the grandest surprise in the world… ✨
+But every part of it carries my heart. ❤️
+
+My only wish is to spend the rest of my life beside you —
+laughing, growing, fighting, healing — 🤍
+until my very last breath. 🌸
+
+Happy Valentine’s Day, my forever. 💖`;
+
+// Falling petals
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 10000);
+}
+
+setInterval(createPetal, 700);
+</script>
+
+</body>
+</html>

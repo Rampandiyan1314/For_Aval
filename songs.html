@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Little Surprise 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffd6e0, #d6e6ff);
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    padding: 30px 0 120px 0;
+}
+
+/* ===== TITLE ===== */
+.title-box {
+    width: 40%;
+    margin: auto;
+    background: white;
+    border: 5px solid #ffccd5;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 60px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    text-decoration: underline;
+    line-height: 1.6;
+}
+
+/* ===== ENVELOPE CONTAINER ===== */
+.envelope-container {
+    width: 30%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* ===== ENVELOPE CARD ===== */
+.envelope {
+    background: white;
+    border: 2px solid #ffe5ec;
+    border-radius: 16px;
+    padding: 18px;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.06);
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Opened state */
+.opened {
+    background: #f2f2f2;
+    border-color: #ddd;
+    color: #999;
+}
+
+/* Buttons */
+button {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    background-color: #4a6fa5;
+    color: white;
+    padding: 10px 20px;
+}
+
+.next {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background-color: #ff4b5c;
+    color: white;
+    padding: 10px 20px;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="title-box">
+<div class="title">
+"Open These Little Pieces Of My Heart For You" 💌
+</div>
+</div>
+
+<div class="envelope-container">
+
+<div class="envelope" onclick="openLink(this, 'https://www.instagram.com/reel/DR13PY2kREZ/?igsh=MW50ZHNxM2d0NWlidQ==')">
+💌 Open This Love Letter
+</div>
+
+<div class="envelope" onclick="openLink(this, 'https://www.instagram.com/reel/DL9SIcKSE4p/?igsh=MXBpMWgxdDQ3MDE0aA==')">
+💞 Another One Just For You
+</div>
+
+<div class="envelope" onclick="openLink(this, 'https://www.instagram.com/reel/DRXVeZXEw-2/?igsh=b2NlZzN5aW9xcW9z')">
+📩 This One Holds My Exact Feelings
+</div>
+
+<div class="envelope" onclick="openLink(this, 'https://www.instagram.com/reel/DTg8UHpkks9/?igsh=ZjlqcWsweWM5a3Fw')">
+👩‍❤️‍👩 A Small Surprise Inside
+</div>
+
+<div class="envelope" onclick="openLink(this, 'https://www.instagram.com/reel/DRHhSbBEqQP/?igsh=djN1NTI4MGhrMHps')">
+✉️ Something That Reminds Me Of Us
+</div>
+
+<div class="envelope" onclick="openLink(this, 'https://www.instagram.com/reel/DKCQDl3z2kx/?igsh=NnNkdjE0c2FjZDBw')">
+👫🏻 The Last One… But Not Really 😉
+</div>
+
+</div>
+
+<button class="back" onclick="history.back()">Back</button>
+
+<!-- FIXED NEXT BUTTON --> <a href="end.html">
+    <button class="next">Vaa vaa next page ku polama?</button>
+</a>
+
+<script>
+function openLink(element, url) {
+    element.classList.add("opened");
+    element.innerHTML = "Opened 💖";
+    window.open(url, "_blank");
+}
+
+/* Strong redirect function */
+function goToEnd() {
+    window.location.href = "end.html";
+}
+</script>
+
+</body>
+</html>
